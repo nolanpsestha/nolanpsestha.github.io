@@ -1,0 +1,330 @@
+:root {
+    --red: #b3261e;
+    --red-dark: #8c1c16;
+    --mustard: #f2b632;
+    --cream: #fff8ec;
+    --charcoal: #2b2523;
+}
+
+* {
+    box-sizing: border-box;
+}
+
+body {
+    margin: 0;
+    background: var(--cream);
+    color: var(--charcoal);
+    font-family: "Source Sans 3", system-ui, -apple-system, "Segoe UI", sans-serif;
+}
+
+.top-nav {
+    min-height: 78px;
+    padding: 12px clamp(20px, 5vw, 72px);
+    display: flex;
+    align-items: center;
+    justify-content: space-between;
+    background: var(--cream);
+    border-bottom: 1px solid rgba(43, 37, 35, 0.12);
+}
+
+.top-nav > div p {
+    margin: 0;
+    color: var(--red);
+    font-family: "Oswald", "Arial Narrow", sans-serif;
+    font-size: clamp(18px, 2vw, 24px);
+    font-weight: 700;
+    text-transform: uppercase;
+}
+
+.menu {
+    display: flex;
+    align-items: center;
+    gap: 32px;
+    list-style: none;
+    margin: 0;
+    padding: 0;
+}
+
+.menu > li {
+    margin: 0;
+}
+
+.menu a {
+    position: relative;
+    display: block;
+    color: var(--charcoal);
+    font-family: "Oswald", "Arial Narrow", sans-serif;
+    font-weight: 600;
+    text-decoration: none;
+    text-transform: uppercase;
+}
+
+.menu a::after {
+    content: "";
+    position: absolute;
+    left: 0;
+    right: 100%;
+    bottom: -8px;
+    height: 3px;
+    background: var(--red);
+    transition: right 180ms ease;
+}
+
+.menu a:hover::after,
+.menu a.current::after,
+.menu a[aria-current="page"]::after {
+    right: 0;
+}
+
+#menu-toggle {
+    position: absolute;
+    width: 1px;
+    height: 1px;
+    overflow: hidden;
+    opacity: 0;
+}
+
+.menu-button-container {
+    display: none;
+    width: 44px;
+    height: 44px;
+    cursor: pointer;
+}
+
+.menu-button,
+.menu-button::before,
+.menu-button::after {
+    display: block;
+    position: relative;
+    width: 30px;
+    height: 3px;
+    border-radius: 2px;
+    background: var(--charcoal);
+    transition: transform 300ms ease, opacity 300ms ease;
+}
+
+.menu-button {
+    margin: auto;
+}
+
+.menu-button::before,
+.menu-button::after {
+    content: "";
+    position: absolute;
+    left: 0;
+}
+
+.menu-button::before {
+    top: -8px;
+}
+
+.menu-button::after {
+    top: 8px;
+}
+
+#menu-toggle:checked + .menu-button-container .menu-button {
+    background: transparent;
+}
+
+#menu-toggle:checked + .menu-button-container .menu-button::before {
+    top: 0;
+    transform: rotate(45deg);
+}
+
+#menu-toggle:checked + .menu-button-container .menu-button::after {
+    top: 0;
+    transform: rotate(-45deg);
+}
+
+.menu a:focus-visible,
+.menu-button-container:focus-within {
+    outline: 3px solid var(--mustard);
+    outline-offset: 3px;
+}
+
+@media (max-width: 700px) {
+    .top-nav {
+        position: relative;
+        padding: 12px 20px;
+    }
+
+    .menu-button-container {
+        display: flex;
+        align-items: center;
+        justify-content: center;
+    }
+
+    .menu {
+        position: absolute;
+        z-index: 10;
+        top: 100%;
+        left: 0;
+        right: 0;
+        display: none;
+        flex-direction: column;
+        align-items: stretch;
+        gap: 0;
+        padding: 8px 20px 16px;
+        background: var(--cream);
+        border-bottom: 1px solid rgba(43, 37, 35, 0.12);
+    }
+
+    .menu > li {
+        border-bottom: 1px solid rgba(43, 37, 35, 0.08);
+    }
+
+    .menu > li:last-child {
+        border-bottom: 0;
+    }
+
+    .menu a {
+        padding: 14px 4px;
+    }
+
+    .menu a::after {
+        left: 4px;
+        bottom: 8px;
+    }
+
+    #menu-toggle:checked ~ .menu {
+        display: flex;
+    }
+}
+
+@media (prefers-reduced-motion: reduce) {
+    .menu a::after,
+    .menu-button,
+    .menu-button::before,
+    .menu-button::after {
+        transition: none;
+    }
+}
+
+main .frontMenuImg {
+    display: block;
+    width: 100%;
+    max-height: 320px;
+    object-fit: cover;
+}
+
+.menu-page {
+    width: min(1100px, calc(100% - 40px));
+    margin: 0 auto;
+    padding: 48px 0 72px;
+}
+
+.menu-heading {
+    margin-bottom: 48px;
+    text-align: center;
+}
+
+.menu-heading h1 {
+    margin: 0;
+    color: var(--red);
+    font-family: "Oswald", "Arial Narrow", sans-serif;
+    font-size: clamp(42px, 7vw, 64px);
+    line-height: 1;
+    text-transform: uppercase;
+}
+
+.menu-heading > p:last-child {
+    margin: 12px 0 0;
+    color: #5e5550;
+}
+
+.menu-eyebrow {
+    margin: 0 0 8px;
+    color: var(--red);
+    font-family: "Oswald", "Arial Narrow", sans-serif;
+    font-weight: 700;
+    letter-spacing: 0.1em;
+    text-transform: uppercase;
+}
+
+.menu-section {
+    margin-top: 40px;
+}
+
+.menu-section > h2 {
+    margin: 0 0 16px;
+    padding-bottom: 8px;
+    border-bottom: 3px solid var(--mustard);
+    color: var(--red);
+    font-family: "Oswald", "Arial Narrow", sans-serif;
+    font-size: 30px;
+    text-transform: uppercase;
+}
+
+.menu-grid {
+    display: grid;
+    grid-template-columns: repeat(2, minmax(0, 1fr));
+    gap: 12px;
+}
+
+.menu-item {
+    padding: 16px 18px;
+    border: 1px solid rgba(43, 37, 35, 0.12);
+    background: #fff;
+}
+
+.menu-item-heading {
+    display: flex;
+    align-items: baseline;
+    justify-content: space-between;
+    gap: 16px;
+}
+
+.menu-item h3 {
+    margin: 0;
+    font-family: "Oswald", "Arial Narrow", sans-serif;
+    font-size: 19px;
+}
+
+.menu-price {
+    flex-shrink: 0;
+    color: var(--red);
+    font-weight: 700;
+}
+
+.menu-item > p {
+    margin: 6px 0 0;
+    color: #5e5550;
+}
+
+.menu-options {
+    margin-top: 16px;
+    padding: 16px 18px;
+    background: #f2b632;
+}
+
+.menu-options h3,
+.menu-options p {
+    margin: 0;
+}
+
+.menu-options h3 {
+    font-family: "Oswald", "Arial Narrow", sans-serif;
+    text-transform: uppercase;
+}
+
+.menu-options p {
+    margin-top: 4px;
+}
+
+@media (max-width: 600px) {
+    .menu-page {
+        padding-top: 32px;
+    }
+
+    .menu-heading {
+        margin-bottom: 36px;
+    }
+
+    .menu-grid {
+        grid-template-columns: 1fr;
+    }
+
+    .menu-section {
+        margin-top: 32px;
+    }
+}
